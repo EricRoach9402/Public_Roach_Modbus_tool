@@ -1,14 +1,14 @@
 {
-    "version":  "1.3.11",
+    "version":  "1.3.12",
     "url":  "https://mrroach.com/modbus/download",
-    "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.11/RoachModbusTool.exe",
-    "sha256":  "dafeab55b1683cf8001aea561cc5e79ef99cff50d4461811a7473703785a5119",
-    "notes":  "Roach Modbus Tool v1.3.11 - Command line (--run-script): a wrong command line now stops with an error and exit code 2 instead of running and passing. This covers an unknown or misspelled option (such as --reprot), an extra word after the script name, an option without a value (--report or --case at the end), an option given twice, --loops below 1, and a --report file that does not end in .xlsx or .csv (out.txt used to get Excel content). --help prints the usage and --version prints the version, without opening a window.",
+    "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.12/RoachModbusTool.exe",
+    "sha256":  "2f3030b6303bf01d69a300b430d1aa7d25ae92408479566e4ed8710a8b42f086",
+    "notes":  "Roach Modbus Tool v1.3.12 - Script: Log, Pause and Ask messages can show a variable in hex with ${name:hex}, for example 0x0110 instead of 272. The width follows the variable type (an int16 of -1 shows as 0xFFFF); floats and text show as before. The Variables tab Set by column now shows the step that set the current value. It used to show the first step that set the variable, so after Set x = 1 and then Set x = 2 it showed step 1 next to the value 2. Slave: the Add device window has a Slave ID field. The suggested ID is the lowest one free on that listener, so a device on another port or COM port starts at 1 again; before, IDs counted up across all devices and could not be set when adding. The suggestion follows the port and address until you type an ID, and an ID already used on the same listener is refused in the window.",
     "linux":  {
-                  "version":  "1.3.11",
+                  "version":  "1.3.12",
                   "url":  "https://mrroach.com/modbus/download",
-                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.11/RoachModbusTool-x86_64.AppImage",
-                  "sha256":  "c7f3634d31eb646d486be5f448407537c42ab8e729f4e79183fd556349a0e617",
-                  "notes":  "Roach Modbus Tool v1.3.11 - Command line (--run-script): a wrong command line now stops with an error and exit code 2 instead of running and passing. This covers an unknown or misspelled option (such as --reprot), an extra word after the script name, an option without a value (--report or --case at the end), an option given twice, --loops below 1, and a --report file that does not end in .xlsx or .csv (out.txt used to get Excel content). --help prints the usage and --version prints the version, without opening a window."
+                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.12/RoachModbusTool-x86_64.AppImage",
+                  "sha256":  "7c388453e86622bcf1ab09fecfe601d4d013d41fe1bdf24c1727ae30f1eacdeb",
+                  "notes":  "Roach Modbus Tool v1.3.12 - Script: Log, Pause and Ask messages can show a variable in hex with ${name:hex}, for example 0x0110 instead of 272. The width follows the variable type (an int16 of -1 shows as 0xFFFF); floats and text show as before. The Variables tab Set by column now shows the step that set the current value. It used to show the first step that set the variable, so after Set x = 1 and then Set x = 2 it showed step 1 next to the value 2. Slave: the Add device window has a Slave ID field. The suggested ID is the lowest one free on that listener, so a device on another port or COM port starts at 1 again; before, IDs counted up across all devices and could not be set when adding. The suggestion follows the port and address until you type an ID, and an ID already used on the same listener is refused in the window."
               }
 }
