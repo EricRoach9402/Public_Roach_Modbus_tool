@@ -1,14 +1,14 @@
 {
-    "version":  "1.3.7",
+    "version":  "1.3.8",
     "url":  "https://mrroach.com/modbus/download",
-    "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.7/RoachModbusTool.exe",
-    "sha256":  "99b6552b58c24386e2deb52637944c49bbebc721624908e9a78589a2492dd8ec",
-    "notes":  "Roach Modbus Tool v1.3.7 - Poll: the red error message in the status bar (for example 0B GATEWAY TARGET FAILED TO RESPOND or Connection refused) clears when the device disconnects or another device is selected; it used to stay until the device was deleted. - on a connected device now asks, then disconnects and deletes it; it used to do nothing. Slave: entering a valid value again, even the value the cell already holds, clears the Not applied message right away.",
+    "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.8/RoachModbusTool.exe",
+    "sha256":  "6f5e928a6d179a84a84b3b62a97d5ab1a70bf4e0103ebceab9516fcb38d21eec",
+    "notes":  "Roach Modbus Tool v1.3.8 - Script: F6 pauses and resumes every run; it used to work only until the first pause, and in step mode (F10) it could not continue the run. Ctrl+F5 runs from the selected step after you pause and resume with the mouse; it used to do nothing then. After a run, the status no longer shows Loop 0 / 1 next to PASS 1, and the log lines of the run come before Done. Slave: two names for one serial port (Linux: /tmp/ttyV0 and the /dev/pts/N it points to; Windows: com3 and COM3) are one listener; they used to open a second listener on the same port, and the master lost replies. Linux: Poll or Slave refuses a serial port that another copy of the tool already has open (the port is in use by another program); it used to connect and then time out on every request.",
     "linux":  {
-                  "version":  "1.3.7",
+                  "version":  "1.3.8",
                   "url":  "https://mrroach.com/modbus/download",
-                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.7/RoachModbusTool-x86_64.AppImage",
-                  "sha256":  "514dfc8f6db8783a0a7baa8b9d11722c635ebb53da06241a7c5b88acef0d60ad",
-                  "notes":  "Roach Modbus Tool v1.3.7 - Poll: the red error message in the status bar (for example 0B GATEWAY TARGET FAILED TO RESPOND or Connection refused) clears when the device disconnects or another device is selected; it used to stay until the device was deleted. - on a connected device now asks, then disconnects and deletes it; it used to do nothing. Slave: entering a valid value again, even the value the cell already holds, clears the Not applied message right away."
+                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.8/RoachModbusTool-x86_64.AppImage",
+                  "sha256":  "0c3825d680587a493a3e6b223866d38c85312417586e6d885f0987519dfdcdcb",
+                  "notes":  "Roach Modbus Tool v1.3.8 - Script: F6 pauses and resumes every run; it used to work only until the first pause, and in step mode (F10) it could not continue the run. Ctrl+F5 runs from the selected step after you pause and resume with the mouse; it used to do nothing then. After a run, the status no longer shows Loop 0 / 1 next to PASS 1, and the log lines of the run come before Done. Slave: two names for one serial port (Linux: /tmp/ttyV0 and the /dev/pts/N it points to; Windows: com3 and COM3) are one listener; they used to open a second listener on the same port, and the master lost replies. Linux: Poll or Slave refuses a serial port that another copy of the tool already has open (the port is in use by another program); it used to connect and then time out on every request."
               }
 }
