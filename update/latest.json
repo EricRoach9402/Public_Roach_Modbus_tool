@@ -1,14 +1,14 @@
 {
-    "version":  "1.3.12",
+    "version":  "1.3.13",
     "url":  "https://mrroach.com/modbus/download",
-    "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.12/RoachModbusTool.exe",
-    "sha256":  "2f3030b6303bf01d69a300b430d1aa7d25ae92408479566e4ed8710a8b42f086",
-    "notes":  "Roach Modbus Tool v1.3.12 - Script: Log, Pause and Ask messages can show a variable in hex with ${name:hex}, for example 0x0110 instead of 272. The width follows the variable type (an int16 of -1 shows as 0xFFFF); floats and text show as before. The Variables tab Set by column now shows the step that set the current value. It used to show the first step that set the variable, so after Set x = 1 and then Set x = 2 it showed step 1 next to the value 2. Slave: the Add device window has a Slave ID field. The suggested ID is the lowest one free on that listener, so a device on another port or COM port starts at 1 again; before, IDs counted up across all devices and could not be set when adding. The suggestion follows the port and address until you type an ID, and an ID already used on the same listener is refused in the window.",
+    "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.13/RoachModbusTool.exe",
+    "sha256":  "bf76e87c1c358a322c50cbf590cf958c0c0a3e23c2044482fba54f17968a0fed",
+    "notes":  "Roach Modbus Tool v1.3.13 - Script: in the Log, a Log step\u0027s line now always comes before the next Ask prompt or Pause line. With an Ask after a Log step (for example the 07-serial-number example), the Log line could land after the Ask prompt; a Pause could do the same.",
     "linux":  {
-                  "version":  "1.3.12",
+                  "version":  "1.3.13",
                   "url":  "https://mrroach.com/modbus/download",
-                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.12/RoachModbusTool-x86_64.AppImage",
-                  "sha256":  "7c388453e86622bcf1ab09fecfe601d4d013d41fe1bdf24c1727ae30f1eacdeb",
-                  "notes":  "Roach Modbus Tool v1.3.12 - Script: Log, Pause and Ask messages can show a variable in hex with ${name:hex}, for example 0x0110 instead of 272. The width follows the variable type (an int16 of -1 shows as 0xFFFF); floats and text show as before. The Variables tab Set by column now shows the step that set the current value. It used to show the first step that set the variable, so after Set x = 1 and then Set x = 2 it showed step 1 next to the value 2. Slave: the Add device window has a Slave ID field. The suggested ID is the lowest one free on that listener, so a device on another port or COM port starts at 1 again; before, IDs counted up across all devices and could not be set when adding. The suggestion follows the port and address until you type an ID, and an ID already used on the same listener is refused in the window."
+                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.13/RoachModbusTool-x86_64.AppImage",
+                  "sha256":  "6a2927e98a0160d6a2166a8fd8439a6d5e3d22ddd8bd6619c8bdd91c12937585",
+                  "notes":  "Roach Modbus Tool v1.3.13 - Script: in the Log, a Log step\u0027s line now always comes before the next Ask prompt or Pause line. With an Ask after a Log step (for example the 07-serial-number example), the Log line could land after the Ask prompt; a Pause could do the same."
               }
 }
