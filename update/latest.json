@@ -2,13 +2,13 @@
     "version":  "1.3.15",
     "url":  "https://mrroach.com/modbus/download",
     "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.15/RoachModbusTool.exe",
-    "sha256":  "b34b1097bf1805ca5ae8e23e72aca9cb574a8fa9ac68028514788793a53a5602",
+    "sha256":  "60f1772df0af19cfde97d0a4140b7c9c7fd7586e46f7cd67df05341097292f82",
     "notes":  "Roach Modbus Tool v1.3.15 - Poll: when a serial port goes away while polling (USB adapter unplugged), polling no longer freezes. It used to keep showing Polling with no errors, stop sending, and not resume when the port came back. Now each request fails with serial port lost, and polling resumes by itself when the port is back. Importing a device onto a connection the project already uses now shows a window that lists what changed, for example timeout 2000 → 1000 ms, retries 3 → 0. The device takes that connection\u0027s settings, and the devices already there are not changed. Script: a field the script format does not know now stops the script from loading, with the field\u0027s name and where it is. Opening the script, Run and --run-script (exit 2) all report it. A misplaced or misspelled field used to be ignored, so the step ran differently from what was written: for example \"type\" inside \"set\" is refused with a hint to use \"var_type\" on the step. A step with two kinds (such as wait and log) is refused too.",
     "linux":  {
                   "version":  "1.3.15",
                   "url":  "https://mrroach.com/modbus/download",
                   "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.3.15/RoachModbusTool-x86_64.AppImage",
-                  "sha256":  "c01a8a3653f01ee38c4f85e7964628f51e9180457a8e89121cca20971e430731",
+                  "sha256":  "ce2b8a7ae5b9bf34bf19768ea99f76a623a83ac75992d163f792c29a85d809ea",
                   "notes":  "Roach Modbus Tool v1.3.15 - Poll: when a serial port goes away while polling (USB adapter unplugged), polling no longer freezes. It used to keep showing Polling with no errors, stop sending, and not resume when the port came back. Now each request fails with serial port lost, and polling resumes by itself when the port is back. Importing a device onto a connection the project already uses now shows a window that lists what changed, for example timeout 2000 → 1000 ms, retries 3 → 0. The device takes that connection\u0027s settings, and the devices already there are not changed. Script: a field the script format does not know now stops the script from loading, with the field\u0027s name and where it is. Opening the script, Run and --run-script (exit 2) all report it. A misplaced or misspelled field used to be ignored, so the step ran differently from what was written: for example \"type\" inside \"set\" is refused with a hint to use \"var_type\" on the step. A step with two kinds (such as wait and log) is refused too."
               }
 }
