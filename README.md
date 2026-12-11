@@ -53,11 +53,11 @@ Build steps that read, write, wait, compare, and branch. Rerun the same cases af
 - Two channels, A and B, for gateway tests (write on one side, read back on the other)
 - Scripts saved as JSON you can share
 - Excel or CSV reports
-- Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`, with an exit code (0 = PASS)
+- Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`; the exit code is the result (0 Release PASS, 1 FAIL or BLOCKED, 2 could not run or a wrong option, 3 not licensed)
 
 ### Command line — one read or write from a shell
 
-No window, the exit code is the result (0 done, 1 no answer or an exception, 2 a wrong option or a serial port that would not open, 3 RTU after the trial without a license). TCP works without a license, also after the trial.
+No window, the exit code is the result (0 done, 1 no answer or an exception, 2 a wrong option or a serial port that would not open, 3 not licensed: RTU after the trial). TCP works without a license, also after the trial.
 
 ```
 RoachModbusTool --read  192.168.1.50 --fc 3 --address 0x0010 --count 3
@@ -178,7 +178,8 @@ The trial is for evaluation. A paid license is a personal, single-user license f
 - 官網：https://mrroach.com/modbus/
 - 繁體中文文件：https://mrroach.com/modbus/docs/zh/
 - 下載（30 天完整功能試用，不需帳號或信用卡）：https://mrroach.com/modbus/download
-- 購買授權（US$79 一次買斷，無訂閱；單人授權最多 3 台自己的電腦）：https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa
+- 購買授權（US$79 一次買斷，無訂閱；單人授權最多 3 台自己的電腦；啟用後可永久離線使用，沒有網路的電腦可用離線授權檔啟用）：https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa
+- 命令列結束碼：`--run-script` 為 0 Release PASS、1 FAIL 或 BLOCKED、2 無法執行或參數錯誤、3 未授權；`--read`／`--write` 為 0 完成、1 設備沒回應或回例外、2 參數錯誤或串口打不開、3 未授權（試用期後使用 RTU）。
 - 支援信箱：mr.roach.company@gmail.com
 
 本倉庫只提供官方 Windows／Linux 建置檔與發行頁，**不含原始碼**。目前建置尚未程式碼簽章，Windows 可能出現「不明的發行者」或 SmartScreen 提示，請只從官網或本倉庫的 Releases 下載。系統需求與授權範圍以[英文說明](#system-requirements)與[使用條款](https://mrroach.com/modbus/terms)為準。
