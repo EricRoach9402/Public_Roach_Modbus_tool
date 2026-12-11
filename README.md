@@ -55,13 +55,25 @@ Build steps that read, write, wait, compare, and branch. Rerun the same cases af
 - Excel or CSV reports
 - Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`, with an exit code (0 = PASS)
 
+### Command line — one read or write from a shell
+
+No window, the exit code is the result (0 done, 1 no answer or an exception, 2 a wrong option or a serial port that would not open, 3 RTU after the trial without a license). TCP works without a license, also after the trial.
+
+```
+RoachModbusTool --read  192.168.1.50 --fc 3 --address 0x0010 --count 3
+RoachModbusTool --write 192.168.1.50:502 --fc 16 --address 16 --value 7,-1,0x10
+RoachModbusTool --read  /dev/ttyUSB0 --baud 19200 --parity E --unit 5 --fc 1 --address 0 --count 8
+```
+
+Options: `--unit`, `--timeout` (ms), `--retries`, `--hex`, `--rtu-over-tcp`, and for a serial port `--baud --parity N|E|O --data --stop`. `RoachModbusTool --help` lists them all.
+
 Sample scripts ship in the `scripts` folder of the Windows zip. Guides, a full command reference, worked examples, and a one-day training course are in the [documentation](https://mrroach.com/modbus/docs/).
 
 ## Download
 
 The latest official build is on the [latest GitHub release](https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/latest) and on the [download page](https://mrroach.com/modbus/download).
 
-As of this draft (26 November 2026, Asia/Taipei), the current release is **[v1.3.4](https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/tag/v1.3.4)**. Prefer the `latest` links below so they stay current.
+The version number is on the [latest release](https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/latest) page and in the app's title bar. The links below always download the latest version.
 
 | Platform | File | Link |
 |---|---|---|
@@ -120,14 +132,14 @@ Then follow [Getting started](https://mrroach.com/modbus/docs/getting-started) a
 - When the trial ends, features lock until you enter a license key.
 - **US$79 once**, no subscription and no feature tiers. Pay through [Polar](https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa), or choose **Help → License → Buy License…** in the app, then **Enter License…** to activate.
 - **Single-user license.** The licensed person may activate it on up to **3 of their own computers**. It is not to be shared with other people. To move to a new computer, deactivate an old one (**Help → License → Remove License…**), or contact [mr.roach.company@gmail.com](mailto:mr.roach.company@gmail.com) to reset activations.
-- The license does not expire by calendar date. After a successful online check, the app can work offline for 14 days. License scope, updates, and commercial use are set out in the [Terms of Use](https://mrroach.com/modbus/terms).
+- The license does not expire by calendar date. Once activated, it works offline with no time limit; a computer without internet access can be activated with an offline license file. License scope, updates, and commercial use are set out in the [Terms of Use](https://mrroach.com/modbus/terms).
 
 ## System requirements
 
 | | |
 |---|---|
 | Windows | Windows 10 or 11, 64-bit (x64). Portable `.exe`, no installer. |
-| Linux | x86_64 AppImage, tested on Ubuntu and Debian. A graphical desktop is needed for the windowed app; `--run-script` does not need one. |
+| Linux | x86_64 AppImage, tested on Ubuntu and Debian. A graphical desktop is needed for the windowed app; `--run-script`, `--read` and `--write` do not need one. |
 | Protocols | Modbus TCP and Modbus RTU (serial). |
 
 macOS and ARM builds are not offered. Minimum RAM, CPU, and disk size are not specified in the public docs.
