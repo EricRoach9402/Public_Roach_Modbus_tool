@@ -129,7 +129,7 @@ Then follow [Getting started](https://mrroach.com/modbus/docs/getting-started) a
 ## Trial and license
 
 - **30-day full trial** — Poll, Slave, and Script are all unlocked. No account and no credit card.
-- When the trial ends, features lock until you enter a license key.
+- When the trial ends, Poll, Slave and Script in the window lock until you enter a license key, and so do `--run-script` and RTU on the command line. A single TCP read or write from the command line (`--read` / `--write`) keeps working without a license.
 - **US$79 once**, no subscription and no feature tiers. Pay through [Polar](https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa), or choose **Help → License → Buy License…** in the app, then **Enter License…** to activate.
 - **Single-user license.** The licensed person may activate it on up to **3 of their own computers**. It is not to be shared with other people. To move to a new computer, deactivate an old one (**Help → License → Remove License…**), or contact [mr.roach.company@gmail.com](mailto:mr.roach.company@gmail.com) to reset activations.
 - The license does not expire by calendar date. Once activated, it works offline with no time limit; a computer without internet access can be activated with an offline license file. License scope, updates, and commercial use are set out in the [Terms of Use](https://mrroach.com/modbus/terms).
@@ -177,7 +177,7 @@ The trial is for evaluation. A paid license is a personal, single-user license f
 
 - 官網：https://mrroach.com/modbus/
 - 繁體中文文件：https://mrroach.com/modbus/docs/zh/
-- 下載（30 天完整功能試用，不需帳號或信用卡）：https://mrroach.com/modbus/download
+- 下載（30 天完整功能試用，不需帳號或信用卡；試用期滿後視窗的 Poll、Slave、Script 與命令列的 `--run-script`、RTU 需要授權，命令列單次 TCP `--read`／`--write` 不需授權）：https://mrroach.com/modbus/download
 - 購買授權（US$79 一次買斷，無訂閱；單人授權最多 3 台自己的電腦；啟用後可永久離線使用，沒有網路的電腦可用離線授權檔啟用）：https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa
 - 命令列結束碼：`--run-script` 為 0 Release PASS、1 FAIL 或 BLOCKED、2 無法執行或參數錯誤、3 未授權；`--read`／`--write` 為 0 完成、1 設備沒回應或回例外、2 參數錯誤或串口打不開、3 未授權（試用期後使用 RTU）。
 - 支援信箱：mr.roach.company@gmail.com
