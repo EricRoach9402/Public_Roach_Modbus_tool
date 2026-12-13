@@ -43,6 +43,7 @@ Run a **local Modbus slave** with your own register map. Point a PLC, HMI, gatew
 - Several simulated devices and Slave IDs at once, including a gateway-style layout (one listener, different unit IDs)
 - Watch which addresses the master reads and writes (last access and count)
 - Save the setup as a `.mbslave` project and reopen it for the next test
+- Answers function codes 01–06, 15 and 16, plus 08 (diagnostics echo), 17 (report slave ID), 22 (mask write register), 23 (read/write multiple registers) and 43/14 (read device identification). Other codes get exception 01. One TCP listener takes up to 16 masters at a time; a 17th connection is closed and noted in the log.
 
 ### Script — turn a checklist into a test run
 
@@ -53,7 +54,7 @@ Build steps that read, write, wait, compare, and branch. Rerun the same cases af
 - Two channels, A and B, for gateway tests (write on one side, read back on the other)
 - Scripts saved as JSON you can share
 - Excel or CSV reports
-- Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`; the exit code is the result (0 Release PASS, 1 FAIL or BLOCKED, 2 could not run or a wrong option, 3 not licensed)
+- Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`; the exit code is the result (0 Release PASS, 1 FAIL or BLOCKED, 2 could not run or a wrong option, 3 not licensed, 4 stopped by Ctrl+C, SIGTERM or SIGHUP: the report then holds the rounds that finished)
 
 ### Command line — one read or write from a shell
 
@@ -124,6 +125,8 @@ You can practise with two windows of the same app:
 1. In the first window, click **Slave**, then **Listen**. It waits on `127.0.0.1:502` and serves a small holding-register table.
 2. In the second window (it opens in **Poll**), click **Connect**. Auto poll starts, quality should show Good, and the log shows the raw frames.
 
+On Linux, a normal user cannot listen on ports below 1024, so a new Slave project listens on `127.0.0.1:1502` instead (it keeps 502 when run as root, or when the system allows 502). Poll still connects to 502: in the Poll window, click ⚙ next to the device and set **TCP Port** to `1502` before you click **Connect**. Otherwise Connect reports that the connection was refused.
+
 Then follow [Getting started](https://mrroach.com/modbus/docs/getting-started) and the [Poll](https://mrroach.com/modbus/docs/poll/), [Slave](https://mrroach.com/modbus/docs/slave/), and [Script](https://mrroach.com/modbus/docs/script/tutorial) guides. Sample projects used on the website can also be opened from the [download page](https://mrroach.com/modbus/download).
 
 ## Trial and license
@@ -145,6 +148,8 @@ Then follow [Getting started](https://mrroach.com/modbus/docs/getting-started) a
 macOS and ARM builds are not offered. Minimum RAM, CPU, and disk size are not specified in the public docs.
 
 Each window supports up to 32 connections (32 Poll devices or 32 Slave listeners).
+
+The main window needs about 1190 pixels of width after display scaling. On a 1920×1080 screen this fits at 150% scaling or less; at 175% or 200%, or on a screen narrower than 1280 pixels, the right end of the toolbar (Record, Trend) can fall off the screen. Memory: the program takes about 120 MB, plus about 5 KB per register row (a 20,000-row Poll project takes about 210 MB).
 
 ## Documentation
 
@@ -179,7 +184,8 @@ The trial is for evaluation. A paid license is a personal, single-user license f
 - 繁體中文文件：https://mrroach.com/modbus/docs/zh/
 - 下載（30 天完整功能試用，不需帳號或信用卡；試用期滿後視窗的 Poll、Slave、Script 與命令列的 `--run-script`、RTU 需要授權，命令列單次 TCP `--read`／`--write` 不需授權）：https://mrroach.com/modbus/download
 - 購買授權（US$79 一次買斷，無訂閱；單人授權最多 3 台自己的電腦；啟用後可永久離線使用，沒有網路的電腦可用離線授權檔啟用）：https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa
-- 命令列結束碼：`--run-script` 為 0 Release PASS、1 FAIL 或 BLOCKED、2 無法執行或參數錯誤、3 未授權；`--read`／`--write` 為 0 完成、1 設備沒回應或回例外、2 參數錯誤或串口打不開、3 未授權（試用期後使用 RTU）。
+- 命令列結束碼：`--run-script` 為 0 Release PASS、1 FAIL 或 BLOCKED、2 無法執行或參數錯誤、3 未授權、4 被 Ctrl+C／SIGTERM／SIGHUP 中斷（報告只含已跑完的回合）；`--read`／`--write` 為 0 完成、1 設備沒回應或回例外、2 參數錯誤或串口打不開、3 未授權（試用期後使用 RTU）。
+- 不接硬體練習：開兩個視窗，一個 **Slave** 按 **Listen**，一個 **Poll** 按 **Connect**。Linux 一般使用者不能監聽 1024 以下的埠，Slave 預設改聽 `127.0.0.1:1502`，Poll 的裝置要按 ⚙ 把 **TCP Port** 改成 `1502`。
 - 支援信箱：mr.roach.company@gmail.com
 
 本倉庫只提供官方 Windows／Linux 建置檔與發行頁，**不含原始碼**。目前建置尚未程式碼簽章，Windows 可能出現「不明的發行者」或 SmartScreen 提示，請只從官網或本倉庫的 Releases 下載。系統需求與授權範圍以[英文說明](#system-requirements)與[使用條款](https://mrroach.com/modbus/terms)為準。
