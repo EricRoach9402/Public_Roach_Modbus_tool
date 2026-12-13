@@ -49,12 +49,13 @@ Run a **local Modbus slave** with your own register map. Point a PLC, HMI, gatew
 
 Build steps that read, write, wait, compare, and branch. Rerun the same cases after a firmware change and export the result.
 
-- PASS / FAIL (and related) verdicts against expected values or ranges
+- PASS / FAIL (and related) verdicts against expected values or ranges. With a `tolerance`, `"!="` means "outside expected ± tolerance", not "not equal": actual 99, `"!=" 100`, tolerance 5 is FAIL
+- Variables: in the step editor type `0x0100+i` and OK saves `0x0100+${i}`; a script file written by hand must say `${i}` (a bare `i` is refused when the file opens)
 - Flow control: If / Else, While, Repeat, subroutines, End Case / End Round
 - Two channels, A and B, for gateway tests (write on one side, read back on the other)
 - Scripts saved as JSON you can share
 - Excel or CSV reports
-- Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`; the exit code is the result (0 Release PASS, 1 FAIL or BLOCKED, 2 could not run or a wrong option, 3 not licensed, 4 stopped by Ctrl+C, SIGTERM or SIGHUP: the report then holds the rounds that finished)
+- Unattended / CI runs: `--run-script`, optional `--report`, `--loops`, `--case`, and `--log`; the exit code is the result (0 Release PASS, 1 FAIL or BLOCKED, 2 could not run or a wrong option, 3 not licensed, 4 stopped by Ctrl+C, SIGTERM or SIGHUP: the report then holds the rounds that finished and says Release BLOCKED, and a JUnit report has a `Run interrupted` error)
 
 ### Command line — one read or write from a shell
 
@@ -184,8 +185,10 @@ The trial is for evaluation. A paid license is a personal, single-user license f
 - 繁體中文文件：https://mrroach.com/modbus/docs/zh/
 - 下載（30 天完整功能試用，不需帳號或信用卡；試用期滿後視窗的 Poll、Slave、Script 與命令列的 `--run-script`、RTU 需要授權，命令列單次 TCP `--read`／`--write` 不需授權）：https://mrroach.com/modbus/download
 - 購買授權（US$79 一次買斷，無訂閱；單人授權最多 3 台自己的電腦；啟用後可永久離線使用，沒有網路的電腦可用離線授權檔啟用）：https://buy.polar.sh/polar_cl_qHWQnKGI7f9rHowIymwAyNfayRNJO08c4vZ0r36hOAa
-- 命令列結束碼：`--run-script` 為 0 Release PASS、1 FAIL 或 BLOCKED、2 無法執行或參數錯誤、3 未授權、4 被 Ctrl+C／SIGTERM／SIGHUP 中斷（報告只含已跑完的回合）；`--read`／`--write` 為 0 完成、1 設備沒回應或回例外、2 參數錯誤或串口打不開、3 未授權（試用期後使用 RTU）。
+- 命令列結束碼：`--run-script` 為 0 Release PASS、1 FAIL 或 BLOCKED、2 無法執行或參數錯誤、3 未授權、4 被 Ctrl+C／SIGTERM／SIGHUP 中斷（報告只含已跑完的回合，Release 為 BLOCKED，JUnit 多一個 `Run interrupted` 錯誤）；`--read`／`--write` 為 0 完成、1 設備沒回應或回例外、2 參數錯誤或串口打不開、3 未授權（試用期後使用 RTU）。
 - 不接硬體練習：開兩個視窗，一個 **Slave** 按 **Listen**，一個 **Poll** 按 **Connect**。Linux 一般使用者不能監聽 1024 以下的埠，Slave 預設改聽 `127.0.0.1:1502`，Poll 的裝置要按 ⚙ 把 **TCP Port** 改成 `1502`。
+- Script 比對：`"!="` 加上 `tolerance` 是「不在 預期值 ± tolerance 之內」，不是「不等於」；例如實際 99、`"!=" 100`、tolerance 5 是 FAIL。
+- Script 變數：步驟編輯器裡可直接打 `0x0100+i`，按 OK 會存成 `0x0100+${i}`；手寫的腳本檔必須寫 `${i}`，只寫 `i` 開檔時會被拒絕。
 - 支援信箱：mr.roach.company@gmail.com
 
 本倉庫只提供官方 Windows／Linux 建置檔與發行頁，**不含原始碼**。目前建置尚未程式碼簽章，Windows 可能出現「不明的發行者」或 SmartScreen 提示，請只從官網或本倉庫的 Releases 下載。系統需求與授權範圍以[英文說明](#system-requirements)與[使用條款](https://mrroach.com/modbus/terms)為準。
