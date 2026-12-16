@@ -1,16 +1,16 @@
 {
-    "version":  "1.4.23",
+    "version":  "1.4.24",
     "url":  "https://mrroach.com/modbus/download",
     "file":  "",
     "sha256":  "",
-    "notes":  "Roach Modbus Tool v1.4.23 - Slave: a TCP request with a protocol id other than 0, or an MBAP length that does not match what came, is counted as an error only. It was also counted as a read or a write, with the register\u0027s Count up and a blue Read in Last access, as if the master had been answered.\n\nCommand line: --read and --write take --retries 0 to 20, as the connection settings, project files and script channels do (it was 0 to 10); --help gives the ranges of --timeout and --retries.\n\nPoll: rows that come into view while the table scrolls show their state now. A quick scroll showed what each row showed when it was last in view, so rows last seen during a timeout flashed Timeout and were Good once the scrolling stopped.\n\n--run-script: a --report in a folder that does not exist, or that names a folder, stops before the run starts (exit 2), as --log does; it was found out only when the whole script had run.",
+    "notes":  "Roach Modbus Tool v1.4.24 - Script: a channel timeout of 1 to 49 ms stays as written when OK is pressed in the channel settings, and OK with nothing changed leaves the script saved. The box started at 50, so OK turned 10 ms into 50 and marked the script modified.\r\n\r\nPoll: Watch events name the address range that failed, such as HR 0x01F4 (FC03, qty 1), and tell an exception from no reply (Exception 02 is logged as Exception 02, not No reply). When one range fails while others still answer, it gets its own event, and Recovered when it answers again; Replies again comes only when every range answers. A device that stops answering altogether is still one No reply event. Clicking a range event in the Trend window marks that range\u0027s points, and Open Recording shows the same events and marks as the live window.",
     "linux":  {
-                  "version":  "1.4.23",
+                  "version":  "1.4.24",
                   "url":  "https://mrroach.com/modbus/download",
-                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.4.23/RoachModbusTool-x86_64.AppImage",
-                  "sha256":  "5b2b0306a40a62f8c56bb2daf41719f154ffbdcafc2b3fff25282b72b57e1016",
-                  "notes":  "Roach Modbus Tool v1.4.23 - Slave: a TCP request with a protocol id other than 0, or an MBAP length that does not match what came, is counted as an error only. It was also counted as a read or a write, with the register\u0027s Count up and a blue Read in Last access, as if the master had been answered.\n\nCommand line: --read and --write take --retries 0 to 20, as the connection settings, project files and script channels do (it was 0 to 10); --help gives the ranges of --timeout and --retries.\n\nPoll: rows that come into view while the table scrolls show their state now. A quick scroll showed what each row showed when it was last in view, so rows last seen during a timeout flashed Timeout and were Good once the scrolling stopped.\n\n--run-script: a --report in a folder that does not exist, or that names a folder, stops before the run starts (exit 2), as --log does; it was found out only when the whole script had run."
+                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.4.24/RoachModbusTool-x86_64.AppImage",
+                  "sha256":  "42efb74395a8281f2612c49f02dc1eb7b461b108ce968afb831949368f034667",
+                  "notes":  "Roach Modbus Tool v1.4.24 - Script: a channel timeout of 1 to 49 ms stays as written when OK is pressed in the channel settings, and OK with nothing changed leaves the script saved. The box started at 50, so OK turned 10 ms into 50 and marked the script modified.\r\n\r\nPoll: Watch events name the address range that failed, such as HR 0x01F4 (FC03, qty 1), and tell an exception from no reply (Exception 02 is logged as Exception 02, not No reply). When one range fails while others still answer, it gets its own event, and Recovered when it answers again; Replies again comes only when every range answers. A device that stops answering altogether is still one No reply event. Clicking a range event in the Trend window marks that range\u0027s points, and Open Recording shows the same events and marks as the live window."
               },
-    "package":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.4.23/RoachModbusTool-windows-x64.zip",
-    "package_sha256":  "8f723474c839ec4cd12fd2a920797fa4aa215864b517459cc5a38f8fbcd2200f"
+    "package":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.4.24/RoachModbusTool-windows-x64.zip",
+    "package_sha256":  "3c0f9479e64a5ec587d44ef136e9fcaeb9e428ffc3a25ff840fc917975330872"
 }
