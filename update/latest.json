@@ -1,16 +1,16 @@
 {
-    "version":  "1.5.0",
+    "version":  "1.5.1",
     "url":  "https://mrroach.com/modbus/download",
     "file":  "",
     "sha256":  "",
-    "notes":  "Roach Modbus Tool v1.5.0 - Windows: RoachModbusTool.exe is now digitally signed (Certum code signing), so Windows shows the publisher name instead of \"Unknown publisher\" and SmartScreen has a signature to build trust on. Nothing else changed in the program.",
+    "notes":  "Roach Modbus Tool v1.5.1 - Slave: a master\u0027s reads no longer flash the register table. The whole row turned blue for a moment at every read, so a table polled every second or faster kept blinking. Last access now shows a steady dot while the address was read or written in the last 3 seconds. A write tints only the Value cell and fades out in about a second; a read right after it keeps the tint, and a refused write (exception or no reply) does not tint.\n\nTrend: the last 10 minutes keep every sample. After a long run the chart merged even the newest samples (after an hour at 20 ms, the 1-minute view showed one point every 1.8 s). Now only the older history merges, so the 1 and 10 minute views show every poll.\n\nWindows: every program file in the package is now digitally signed (Certum code signing): RoachModbusTool.exe and the Qt, libmodbus and other DLLs. The Microsoft runtime DLLs keep Microsoft\u0027s signature.",
     "linux":  {
-                  "version":  "1.5.0",
+                  "version":  "1.5.1",
                   "url":  "https://mrroach.com/modbus/download",
-                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.5.0/RoachModbusTool-x86_64.AppImage",
-                  "sha256":  "c94b6168697b4eeeecb302a3c69cb3c1619ad86036af8cd24737df907f65194d",
-                  "notes":  "Roach Modbus Tool v1.5.0 - Windows: RoachModbusTool.exe is now digitally signed (Certum code signing), so Windows shows the publisher name instead of \"Unknown publisher\" and SmartScreen has a signature to build trust on. Nothing else changed in the program."
+                  "file":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.5.1/RoachModbusTool-x86_64.AppImage",
+                  "sha256":  "309f72e535de3579af1474d6c0181f0f04585c8dce5f7178eda79acb1008194d",
+                  "notes":  "Roach Modbus Tool v1.5.1 - Slave: a master\u0027s reads no longer flash the register table. The whole row turned blue for a moment at every read, so a table polled every second or faster kept blinking. Last access now shows a steady dot while the address was read or written in the last 3 seconds. A write tints only the Value cell and fades out in about a second; a read right after it keeps the tint, and a refused write (exception or no reply) does not tint.\n\nTrend: the last 10 minutes keep every sample. After a long run the chart merged even the newest samples (after an hour at 20 ms, the 1-minute view showed one point every 1.8 s). Now only the older history merges, so the 1 and 10 minute views show every poll.\n\nWindows: every program file in the package is now digitally signed (Certum code signing): RoachModbusTool.exe and the Qt, libmodbus and other DLLs. The Microsoft runtime DLLs keep Microsoft\u0027s signature."
               },
-    "package":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.5.0/RoachModbusTool-windows-x64.zip",
-    "package_sha256":  "e740d606fd03a992f58aea422e03336da72814050d06fd65eb7ae402bf7da5f1"
+    "package":  "https://github.com/EricRoach9402/Public_Roach_Modbus_tool/releases/download/v1.5.1/RoachModbusTool-windows-x64.zip",
+    "package_sha256":  "ed27b14cb3ea4be23ea9f5a4030493ad666e70b29eeeb88390d013730b4b4990"
 }
